@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: python 语法检查
+        run: python3 -m py_compile ngctl.py ngpanel.py
+      - name: shell 语法检查
+        run: |
+          bash -n install.sh
+          for f in tests/*.sh; do bash -n "$f"; done
+
+  netns:
+    # 在特权容器里用 4 个 netns（client / box / router / www）跑真实报文测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 规则集（14 项）
+        run: docker run --rm --privileged -v "$PWD:/t" alpine sh /t/tests/test.sh
+      - name: 引擎（18 项）
+        run: docker run --rm --privileged -v "$PWD:/t" alpine sh /t/tests/test_ngctl.sh
+      - name: 面板（72 项）
+        run: docker run --rm --privileged -v "$PWD:/t" alpine sh /t/tests/test_panel.sh

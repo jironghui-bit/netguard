@@ -1,0 +1,17 @@
+# 运行时生成（不要提交）
+devices.json
+history.jsonl
+*.tmp
+*.log
+__pycache__/
+*.pyc
+
+# 站点 / 视频 / 备份（仓库里只放软件本体）
+site/
+dist/
+_box_backup/
+*.zip
+*.pdf
+HANDOFF.md
+视频脚本*.md
+新手安装与录屏步骤.md
