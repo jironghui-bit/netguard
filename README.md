@@ -1,5 +1,7 @@
 # netguard — 家用上网行为管理盒子（旁路由 · 免费分享）
 
+[![ci](https://github.com/jironghui-bit/netguard/actions/workflows/ci.yml/badge.svg)](https://github.com/jironghui-bit/netguard/actions/workflows/ci.yml) [![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+
 一台 Ubuntu/Debian/Armbian 小主机（ARM 或 x86 均可），一条命令装好，把**要管控的设备**手动设成
 「网关指向这台小主机」，就能在手机上看设备、限时、断网、看流量。
 不动家里路由器、不影响其它设备；盒子上只做时间与流量管控，**不记录访问内容**。
